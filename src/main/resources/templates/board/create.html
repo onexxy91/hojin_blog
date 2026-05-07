@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html 
+ 	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/base}">
+<head>
+
+	<title>글쓰기</title>
+</head>
+<body>
+	 <div layout:fragment="page_top">
+	 	<div class="container">
+	 		<div class="row align-content-center" style="height:10vh;"> 
+	 			<div class="col">
+	 				<h3>게시글 작성</h3>
+	 			</div>
+	 		</div>
+	 		<div class="row justify-content-center">
+	 			<div class="col-8">
+	 			<form th:action="@{/board}" method="post" th:object="${board}" enctype="multipart/form-data" >
+	 				<div class="input-group mb-3">
+  						<span class="input-group-text" id="basic-addon1">제목</span>
+  							<input type="text" th:field="*{title}" class="form-control" placeholder="" th:id="title" th:name="title"aria-label="Username" aria-describedby="basic-addon1">
+					</div>
+					<div class="input-group mb-3">
+					<span class="input-group-text" id="basic-addon1">메인이미지</span>
+  							<input type="file" name="files" class="form-control" placeholder="" accept="image/*" aria-describedby="basic-addon1">
+					</div>
+					<div class="input-group mb-3">
+					<label class="input-group-text" for="inputGroupSelect01">카테고리</label>
+  						<select th:id="categoryId" th:name="categoryId" class="form-select">
+  							<th:block th:each="category : ${categoryList}">
+  								<option th:value="${category.categoryId}" th:text="${category.categoryName}"></option>
+  							</th:block>
+  						</select>
+					</div>
+					<div class="input-group mb-3">
+  						<!-- <span class="input-group-text" id="basic-addon1">본문내용</span> -->
+  							<textarea th:id="content" th:field="*{content}" rows="10" class="form-control" aria-label="Username" aria-describedby="basic-addon1"></textarea>
+					</div>
+				<!-- 	<div class="input-group mb-3">
+  							<input type="file" class="form-control" placeholder="" aria-label="Username" aria-describedby="basic-addon1">
+					</div>
+					<div class="input-group mb-3">
+  						<span class="input-group-text" id="basic-addon1">본문내용</span>
+  							<textarea  rows="5" class="form-control" aria-label="Username" aria-describedby="basic-addon1"></textarea>
+					</div>
+					<div class="input-group mb-3">
+  							<input type="file" class="form-control" placeholder="" aria-label="Username" aria-describedby="basic-addon1">
+					</div>
+					<div class="input-group mb-3">
+  						<span class="input-group-text" id="basic-addon1">본문내용</span>
+  							<textarea  rows="5" class="form-control" aria-label="Username" aria-describedby="basic-addon1"></textarea>
+					</div>
+					<div class="input-group mb-3">
+  							<input type="file" class="form-control" placeholder="" aria-label="Username" aria-describedby="basic-addon1">
+					</div>
+					<div class="input-group mb-3">
+  						<span class="input-group-text" id="basic-addon1">본문내용</span>
+  							<textarea  rows="5" class="form-control" aria-label="Username" aria-describedby="basic-addon1"></textarea>
+					</div>
+					<div class="input-group mb-3">
+  							<input type="file" class="form-control" placeholder="" aria-label="Username" aria-describedby="basic-addon1">
+					</div>
+					<div class="input-group mb-3">
+  						<span class="input-group-text" id="basic-addon1">본문내용</span>
+  							<textarea  rows="5" class="form-control" aria-label="Username" aria-describedby="basic-addon1"></textarea>
+					</div> -->
+					<div class="btn-group">
+						<button style="width:15vh;" type="submit" class="btn btn-dark mb-4" >저장</button>
+						<button style="width:15vh;" type="button" onclick="history.go(-1)" class="btn btn-dark mb-4" >뒤로가기</button>
+					</div>
+					</form>
+	 			</div>
+	 			<div class="row justify-content-center">
+	 				
+	 			</div>
+	 		</div>
+	 	</div>
+	 </div>
+	 <div layout:fragment="page_footer">
+	 
+	 </div>
+	
+	<script th:inline="javascript" layout:fragment="script_area">
+	
+	document.addEventListener("DOMContentLoaded", function(){
+		console.log("sdf");
+	    CKEDITOR.replace('content',{
+	        filebrowserUploadUrl: '/board/image/upload',
+	        font_names : "맑은 고딕/Malgun Gothic;굴림/Gulim;돋움/Dotum;바탕/Batang;궁서/Gungsuh;Arial/Arial;Comic Sans MS/Comic Sans MS;Courier New/Courier New;Georgia/Georgia;Lucida Sans Unicode/Lucida Sans Unicode;Tahoma/Tahoma;Times New Roman/Times New Roman;MS Mincho/MS Mincho;Trebuchet MS/Trebuchet MS;Verdana/Verdana",
+	        font_defaultLabel : "맑은 고딕/Malgun Gothic",
+	        fontSize_defaultLabel : "12",
+	        skin : "office2013",
+	        language : "ko",
+	        width:'1000px',
+	        height:'550px',
+
+	    });
+
+	    // ...
+	});
+	</script>
+	
+</body>
+</html>

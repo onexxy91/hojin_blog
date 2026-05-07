@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/base}">
+    <head>
+        <title>Home</title>
+    </head>
+    <body>
+     <div layout:fragment="page_top">
+        <!-- Page header with logo and tagline-->
+       
+        <!-- Page content-->
+        <div class="container">
+            <div class="row">
+                <!-- Blog entries-->
+                <div class="col-lg-8">
+                    <!-- Featured blog post-->
+                    <!-- <div class="card mb-4">
+                        <a href="#!"><img class="card-img-top" src="https://dummyimage.com/850x350/dee2e6/6c757d.jpg" alt="..." /></a>
+                        <div class="card-body">
+                            <div class="small text-muted">January 1, 2022</div>
+                            <h2 class="card-title">Featured Post Title</h2>
+                            <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis aliquid atque, nulla? Quos cum ex quis soluta, a laboriosam. Dicta expedita corporis animi vero voluptate voluptatibus possimus, veniam magni quis!</p>
+                            <a class="btn btn-dark" href="#!">Read more →</a>
+                        </div>
+                    </div> -->
+                    <!-- Nested row for non-featured blog posts-->
+                    <div class="row align-items-start">
+                        <!-- Blog post-->
+                    	<th:block th:each="board : ${boardList}">
+                            <div class="col-lg-6">
+								<div class="col card mb-4">
+                                	<a th:href="@{|board/detail/${board.no}|}"><img class="card-img-top" th:src="@{|board/image/${board.image}|}" alt="..." /></a>
+                                	<div class="card-body">
+                                    	<div class="small text-muted" th:text="${board.creatDateTime}"></div>
+                                    	<h2 ondragstart="false" class="card-title h4" th:text="${board.title}"></h2>
+                                    	<!-- <p class="card-text"th:text="${board.content}"></p> -->
+                                    	<a class="btn btn-dark" th:href="@{|board/detail/${board.no}|}">자세히 보기 →</a>
+                                	</div>
+                                </div>
+                            </div>
+						</th:block>
+                    </div>
+                    <!-- Pagination-->
+                    <nav aria-label="Pagination">
+                        <hr class="my-0" />
+                        <ul class="pagination justify-content-center my-4">
+                            <!-- <li class="page-item disabled"><a class="page-link" href="#" tabindex="-1" aria-disabled="true">Newer</a></li> -->
+                            <th:block th:each = "page, i: ${#numbers.sequence(1,pages)}" th:if=${pages} != 0 >
+                            	<li class="page-item ">
+                            		<a class="page-link" th:href="@{|/?page=${page -1}|}" th:text="${page}"></a>
+                            	</li>
+                            </th:block>
+                           <!--  <li class="page-item"><a class="page-link" href="#!">Older</a></li> -->
+                        </ul>
+                    </nav>
+                </div>
+                <!-- Side widgets-->
+                <div class="col-lg-4">
+                    <!-- Search widget-->
+                    <div class="card mb-4">
+                        <div class="card-header ">검색</div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <input id="searchText" class="form-control" type="text" placeholder="궁금하신 제품을 검색 해보세요." aria-label="Enter search term..." aria-describedby="button-search" />
+                                <button class="btn btn-dark" id="button-search" type="button" onclick="onClick_Fn()">Go!</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Categories widget-->
+                    <div class="card  mb-4">
+                        <div class="card-header ">카테고리</div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                       	<button type="button" class="btn btn-outline-secondary mb-2 ml-2" onClick="location.href='/?category=1'" style="width:16vh;">패션</button>
+                                        <button type="button" class="btn btn-outline-secondary mb-2" onClick="location.href='/?category=2'" style="width:16vh;">생활용품</button>
+                                        <button type="button" class="btn btn-outline-secondary" onClick="location.href='/?category=6'" style="width:16vh;">음식</button>
+                                  
+                                </div>
+                                <div class="col-sm-6">
+                                       <button type="button" class="btn btn-outline-secondary mb-2" onClick="location.href='/?category=4'" style="width:16vh;">여행</button>
+                                        <button type="button" class="btn btn-outline-secondary mb-2" onClick="location.href='/?category=5'" style="width:16vh;">가전/가구</button>
+                                        <button type="button" class="btn btn-outline-secondary" onClick="location.href='/?category=3'" style="width:16vh;">애견용품</button>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Side widget-->
+                    <div class="card  border-light mb-4 ">
+                        <div class="card-header ">광고</div>
+                        <div class="card-body"><a href="#!"><img class="card-img-top" src="https://dummyimage.com/700x350/dee2e6/6c757d.jpg" alt="..."></a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+        <!-- Footer-->
+      <div layout:fragment="page_footer"></div>
+      <script th:inline="javascript" layout:fragment="script_area">
+      const onClick_Fn = () => {
+    	  const content = document.querySelector('#searchText');
+          console.log(content.value);
+          
+          if (content.value == '' || content.value == null) {
+        	  alert('검색어를 입력하세요.');
+        	  location.href='/?search='
+          } else {
+        	 location.href='/?search='+ content.value;
+          }
+          
+          content.value = "";
+          
+      }
+     
+      </script>
+    </body>
+</html>

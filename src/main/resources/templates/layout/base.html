@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" type="image/png" th:href="@{/img/favicon-96x96.png}" />
+	<!-- <link rel="manifest" th:href="@{/manifest.json}"> -->
+
+	<title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE">IT 개발자의 장바구니</title>
+	<link th:href="@{/css/styles.css}" rel="stylesheet" />
+</head>
+<body oncontextmenu="return false" ondragstart="return false" onselect="return false" >
+	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" th:href="@{/}"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <!-- <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li> -->
+                        <!-- <li class="nav-item"><a class="nav-link" href="#!">About</a></li> -->
+                        <!-- <li class="nav-item"><a class="nav-link" href="#!">Contact</a></li> -->
+                    </ul>
+                </div>
+            </div>
+	</nav>
+	<header class="py-5 bg-light border-bottom mb-4">
+            <div class="container">
+                <div class="row">
+                <a th:href="@{/}"> <img th:src="@{/img/baner.png}" ></a>  
+                </div>
+            </div>
+    </header>
+	<div layout:fragment="page_top"></div>
+	<footer class="py-5 bg-dark">
+    	<div class="container">
+    		<p class="m-0 text-center text-white">Copyright &copy; hojin, P 2022</p>
+    		<p class="m-0 text-center text-white">author contact : onexy91@naver.com</p>
+    		<p class="m-0 text-center text-white">블로그 내 모든사진과 글의 무단 도용을 엄격히 금지합니다.</p>
+    		<p class="m-0 text-center text-white">Unauthorized use is prohibited.</p>
+    	</div>
+    </footer>
+    <div layout:fragment="page_footer"></div>
+	
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script th:src="@{/js/scripts.js}"></script>
+	<script th:src="@{/js/ckeditor/ckeditor.js}"></script>
+	<div layout:fragment="script_area"></div>
+	
+</body>
+</html>

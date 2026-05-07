@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/base}">
+<head>
+     <title th:text="${board.title}"></title>
+</head>
+<body>
+	 <div layout:fragment="page_top">
+        <div class="container">
+        	<div class="row align-items-center mb-2 mt-2" style="height:150px; border-bottom:solid 1px grey;">
+        		<div class="col-12 h-50">
+        			<h1 style="text-align:center;" th:text="|&#128630; ${board.title} &#128632;|"></h1>
+        			
+        		</div> 
+        	</div>
+        	<div class="row">
+        		<img class="rounded mx-auto d-block" style="width:700px; height:350px;" th:src="@{|/board/image/${board.image}|}" alt="..." />
+        	</div>
+        	<div class="row">
+        		<div class="col-12 mt-2 mb-2"  style="border-bottom:solid 1px grey;">
+        			<p id="content" style="text-align:center;"></p>
+        		</div>
+        	</div>
+        	<section class="bonmun">
+        		<div>
+        		</div>
+        	</section>
+        </div>
+ </div>
+        <!-- Footer-->
+      	<div layout:fragment="page_footer"></div>
+      	<script th:inline="javascript" layout:fragment="script_area">
+      	/*<![CDATA[*/
+		const content = document.querySelector('#content');
+      	content.innerHTML = /*[[${board.content}]]*/
+      	
+        console.log(content);
+
+    /*]]>*/
+      	
+    	</script>
+</body>
+</html>
